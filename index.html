@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeNexa CT — Connecticut's Home Services Marketplace | Launching January 2027</title>
+<meta name="description" content="HomeNexa CT is Connecticut's home services marketplace. Cleaning, painting, carpentry, landscaping, snow removal, power washing and handyman pros. Every trade, one family. Launching January 2027.">
+<meta name="theme-color" content="#0a3d91">
+<meta property="og:title" content="HomeNexa CT — Every trade. One family.">
+<meta property="og:description" content="Connecticut's home services marketplace. Post your job, a local pro accepts, chat right in the app. No middleman, no high fees. Launching January 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a3d91'/%3E%3Cpath d='M14 34 L32 17 L50 34' stroke='%23ffc42e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 33 V47 H43 V33' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"HomeNexa CT","description":"Connecticut's home services marketplace. Cleaning, painting, carpentry, landscaping and lawn care, snow removal, power washing, handyman and maintenance.","areaServed":"Connecticut","sameAs":["https://www.instagram.com/homenexact"]}
+</script>
+<style>
+:root{
+  --blue:#0a3d91; --blue-deep:#062a66; --blue-ink:#0b1f3f;
+  --gold:#ffc42e; --gold-soft:#ffd964;
+  --paper:#f4f7fc; --card:#ffffff; --ink:#13233d; --soft:#5a6b85;
+  --line:#dbe4f2; --radius:18px;
+  --shadow:0 14px 34px rgba(6,42,102,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[id]{scroll-margin-top:96px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* sample banner */
+.sample-banner{background:var(--blue-ink);color:#cfe0f7;text-align:center;font-size:.82rem;letter-spacing:.02em;padding:9px 16px}
+.sample-banner b{color:var(--gold);font-weight:700}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.28rem;letter-spacing:-.01em;color:var(--blue-ink)}
+.logo .mark{width:40px;height:40px;flex:none}
+.logo .nexa{color:var(--blue)}
+.logo .ct{background:var(--gold);color:var(--blue-ink);border-radius:7px;padding:1px 7px;font-size:.82rem;margin-left:5px;vertical-align:2px}
+nav.main{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink)}
+nav.main a:hover{color:var(--blue)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;font-size:1rem;border:2px solid transparent;cursor:pointer;text-align:center;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--blue-ink);box-shadow:0 10px 22px rgba(255,196,46,.35)}
+.btn-outline{border-color:#fff;color:#fff;background:transparent}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-small{padding:9px 18px;font-size:.92rem}
+.lang-toggle{margin-left:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--blue-ink)}
+.lang-toggle:hover{border-color:var(--blue)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 78%);color:#fff;position:relative;overflow:hidden}
+.hero .topo{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.hero-in{position:relative;padding:64px 0 72px;max-width:760px}
+.badge{display:inline-block;background:var(--gold);color:var(--blue-ink);font-weight:800;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 15px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4rem);line-height:1.04;letter-spacing:-.02em;font-weight:850}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(16px);animation:rise .6s ease forwards}
+.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}
+.hero h1 .gold{color:var(--gold)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p.lead{margin-top:18px;font-size:1.14rem;color:#d7e5fa;max-width:600px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{border:1px solid rgba(255,255,255,.35);color:#eaf2fd;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600}
+.chip b{color:var(--gold)}
+
+/* ticker */
+.ticker{background:var(--blue-ink);color:#fff;overflow:hidden;padding:11px 0;border-top:3px solid var(--gold)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.ticker span{font-weight:700;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase;padding:0 18px;white-space:nowrap}
+.ticker span i{color:var(--gold);font-style:normal;padding-right:18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:64px 0}
+.kicker{color:var(--blue);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.015em;line-height:1.12;margin:8px 0 10px;color:var(--blue-ink)}
+.sub{color:var(--soft);max-width:640px}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:0 6px 18px rgba(6,42,102,.06)}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:#e8f0fd;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-size:1.08rem;color:var(--blue-ink);margin-bottom:5px}
+.svc p{color:var(--soft);font-size:.94rem}
+
+/* how it works */
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transform:perspective(700px) rotateX(2deg);box-shadow:var(--shadow)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:14px}
+.step:nth-child(2) .num{background:var(--gold);color:var(--blue-ink)}
+.step h3{color:var(--blue-ink);margin-bottom:5px}
+.step p{color:var(--soft);font-size:.95rem}
+
+/* pros strip */
+.pros{background:linear-gradient(150deg,var(--gold) 0%,var(--gold-soft) 100%);color:var(--blue-ink)}
+.pros h2{color:var(--blue-ink)}
+.pros .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.pros ul{list-style:none;margin-top:16px}
+.pros li{font-weight:600;padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed rgba(11,31,63,.25)}
+.pros li:last-child{border-bottom:none}
+.pros li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:9px;border-left:4px solid var(--blue);border-bottom:4px solid var(--blue);transform:rotate(-45deg)}
+.pros-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.pros-card h3{color:var(--blue-ink);margin-bottom:6px}
+.pros-card p{color:var(--soft);font-size:.95rem;margin-bottom:16px}
+
+/* area / map */
+.mapbox{margin-top:34px;background:var(--blue-ink);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.mapbox svg{width:100%;height:auto}
+.towns{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.town{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;color:var(--blue-ink)}
+.town::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;border:1.5px solid var(--blue)}
+
+/* form */
+.request{background:#fff;border-top:1px solid var(--line)}
+.form-card{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 6px 18px rgba(6,42,102,.06);max-width:720px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--blue-ink)}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:92px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-note{font-size:.85rem;color:var(--soft);margin-top:12px}
+.confirm{display:none;margin-top:20px;background:#e9f9ee;border:1.5px solid #2e9e5b;color:#14532d;border-radius:14px;padding:18px 20px;font-weight:600}
+.confirm.show{display:block}
+
+/* footer */
+footer{background:var(--blue-ink);color:#c6d7f2;padding:46px 0 110px}
+.foot-in{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between}
+footer .logo{color:#fff}
+footer .logo .nexa{color:var(--gold-soft)}
+footer p{font-size:.9rem;max-width:420px;margin-top:10px}
+.policies{font-size:.82rem;color:#8fa8cc;margin-top:26px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;line-height:1.7}
+.policies a{color:#c6d7f2}
+
+/* sticky mobile bar */
+.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(6,42,102,.12)}
+.mobilebar a{flex:1;font-size:.9rem;padding:11px 6px;line-height:1.2}
+
+@media (max-width:760px){
+  nav.main a:not(.btn){display:none}
+  nav.main{gap:10px}
+  .header-in{gap:10px}
+  .logo{font-size:1.08rem;gap:8px}
+  .logo .mark{width:34px;height:34px}
+  .btn-small{padding:8px 13px;font-size:.84rem}
+  .lang-toggle{padding:6px 10px;font-size:.8rem;margin-left:0}
+  .pros .cols{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .mobilebar{display:flex}
+  footer{padding-bottom:120px}
+  section{padding:50px 0}
+  .hero-in{padding:48px 0 56px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{animation:none}
+  .hero h1 .w{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="sample-banner"><b>Sample design by Seba Sites</b> · Concept preview for HomeNexa CT</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="HomeNexa CT home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a3d91"/><path d="M14 34 L32 17 L50 34" stroke="#ffc42e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 33 V47 H43 V33" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Home<span class="nexa">Nexa</span><span class="ct">CT</span></span>
+    </a>
+    <nav class="main">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#pros" data-i18n="nav_pros">For pros</a>
+      <a href="#areas" data-i18n="nav_areas">Areas</a>
+      <a class="btn btn-gold btn-small" href="#request" data-i18n="nav_cta">Join the launch</a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar a español">ES</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.4"><path d="M-40 470 C200 400 340 520 560 450 S 980 380 1260 460"/><path d="M-40 420 C200 350 360 470 580 400 S 1000 330 1260 410"/><path d="M-40 370 C220 300 380 420 600 350 S 1020 280 1260 360"/><path d="M-40 320 C240 250 400 370 620 300 S 1040 230 1260 310"/><path d="M-40 270 C260 200 420 320 640 250 S 1060 180 1260 260"/></g></svg>
+  <div class="wrap hero-in">
+    <span class="badge" data-i18n="badge">Launching January 2027</span>
+    <h1><span class="w" data-i18n="h1a">Every trade.</span> <span class="w gold" data-i18n="h1b">One family.</span></h1>
+    <p class="lead" data-i18n="hero_lead">Connecticut's home services marketplace. Post your job, a local pro accepts, and you chat right in the app. No middleman, no high fees. Just neighbors helping neighbors.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#request" data-aud="homeowner" data-i18n="cta_book">Book a pro</a>
+      <a class="btn btn-outline" href="#request" data-aud="pro" data-i18n="cta_join">Join as a pro</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip"><b>7</b> <span data-i18n="chip_trades">trades, one app</span></span>
+      <span class="chip"><b>100+</b> <span data-i18n="chip_pros">local pros in the family</span></span>
+      <span class="chip"><b>11</b> <span data-i18n="chip_towns">Connecticut towns and growing</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+  <span><i>●</i><em data-i18n="t1">Cleaning</em></span><span><i>●</i><em data-i18n="t2">Painting</em></span><span><i>●</i><em data-i18n="t3">Carpentry</em></span><span><i>●</i><em data-i18n="t4">Landscaping</em></span><span><i>●</i><em data-i18n="t5">Snow removal</em></span><span><i>●</i><em data-i18n="t6">Power washing</em></span><span><i>●</i><em data-i18n="t7">Handyman</em></span><span><i>●</i><em data-i18n="t8">Coming January 2027</em></span>
+</div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker" data-i18n="svc_kicker">What we cover</p>
+    <h2 data-i18n="svc_h2">One place for every job around the house</h2>
+    <p class="sub" data-i18n="svc_sub">A deep clean after a busy week. A fresh coat of paint. Snow cleared before the morning. Whatever your home needs, a local pro is ready.</p>
+    <div class="grid">
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.5 4.2L15.5 9l-4 1.8L10 15l-1.5-4.2L4.5 9l4-1.8L10 3z"/><path d="M18.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"/><path d="M18 3.5l.6 1.6 1.6.6-1.6.6L18 8l-.6-1.7-1.6-.6 1.6-.6L18 3.5z"/></svg></div><h3 data-i18n="s1t">Cleaning</h3><p data-i18n="s1p">Regular and deep home cleaning, move-in and move-out cleans.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="6" rx="1.5"/><path d="M17 7h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8v3"/><rect x="10" y="15" width="4" height="6" rx="1"/></svg></div><h3 data-i18n="s2t">Painting</h3><p data-i18n="s2p">Interior and exterior painting, one room or the whole house.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9.5 9.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M12 6l6 6"/><path d="M4 20h4"/></svg></div><h3 data-i18n="s3t">Carpentry</h3><p data-i18n="s3p">Repairs, decks, trim and woodwork, done by local carpenters.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 7 8 7z"/></svg></div><h3 data-i18n="s4t">Landscaping &amp; Lawn Care</h3><p data-i18n="s4p">Yard cleanups, lawn care and seasonal landscaping.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/></svg></div><h3 data-i18n="s5t">Snow Removal</h3><p data-i18n="s5p">Driveways and walkways cleared before your morning starts.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 5-4 5-8l9-6-2 8c-4 1-6 3-7 6"/><path d="M18 6l2-2M14 10l2 2"/></svg></div><h3 data-i18n="s6t">Power Washing</h3><p data-i18n="s6p">Siding, driveways, decks and patios washed back to clean.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3 data-i18n="s7t">Handyman &amp; Maintenance</h3><p data-i18n="s7p">Repairs and property maintenance, the list that never ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="kicker" data-i18n="how_kicker">How it works</p>
+    <h2 data-i18n="how_h2">Finding help should not be one of the problems</h2>
+    <p class="sub" data-i18n="how_sub">Every home has its problems. A leak that won't stop, paint peeling off the wall, leaves today and snow tomorrow. Here is how HomeNexa CT will work at launch.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3 data-i18n="st1t">Post your job in minutes</h3><p data-i18n="st1p">Tell us what your home needs and where in Connecticut you are.</p></div>
+      <div class="step"><span class="num">2</span><h3 data-i18n="st2t">A local pro accepts</h3><p data-i18n="st2p">A trusted professional in your area takes the job. You connect directly, no middleman.</p></div>
+      <div class="step"><span class="num">3</span><h3 data-i18n="st3t">Chat right in the app</h3><p data-i18n="st3p">Sort out the details, the timing and the price in one conversation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR PROS -->
+<section class="pros" id="pros">
+  <div class="wrap cols">
+    <div>
+      <p class="kicker" style="color:var(--blue)" data-i18n="pros_kicker">For professionals</p>
+      <h2 data-i18n="pros_h2">Connecticut pros: be first in line</h2>
+      <p data-i18n="pros_sub">HomeNexa CT is not live yet, but the family is already growing. When we launch, pros who joined early are first in line for the jobs.</p>
+      <ul>
+        <li data-i18n="pros_l1">Real clients in your own area</li>
+        <li data-i18n="pros_l2">No middleman, no high fees</li>
+        <li data-i18n="pros_l3">You keep your clients and grow your business, right here at home</li>
+        <li data-i18n="pros_l4">Every trade has a place: cleaning, construction, plumbing, electrical, painting, carpentry, landscaping, snow removal, power washing, handyman</li>
+      </ul>
+    </div>
+    <div class="pros-card">
+      <h3 data-i18n="pc_t">Join the family before launch</h3>
+      <p data-i18n="pc_p">Tell us your trade and your town. We will let you know the moment HomeNexa CT opens in your area.</p>
+      <a class="btn btn-blue" href="#request" data-aud="pro" data-i18n="pc_btn">Join as a pro</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section id="areas">
+  <div class="wrap">
+    <p class="kicker" data-i18n="area_kicker">Service area</p>
+    <h2 data-i18n="area_h2">Connecticut is lighting up</h2>
+    <p class="sub" data-i18n="area_sub">One dot at a time. Town greens, church steeples and neighbors who look out for each other. These are the towns already in the family, and we are adding more every week.</p>
+    <div class="mapbox">
+      <svg viewBox="0 0 800 420" role="img" aria-label="Stylized map of Connecticut with HomeNexa CT launch towns">
+        <g fill="none" stroke="#3f6db3" stroke-width="1.2" opacity=".55"><path d="M30 120 C220 80 420 130 810 90"/><path d="M30 190 C240 150 440 200 810 160"/><path d="M30 260 C260 220 460 270 810 230"/></g>
+        <path d="M46 302 L58 238 L63 128 L76 62 L128 46 L758 38 L772 92 L746 148 L762 208 L724 256 L706 292 L700 318 L566 306 L520 322 L430 302 L330 310 L238 300 L140 308 Z" fill="#0d4aa8" stroke="#ffc42e" stroke-width="3" stroke-linejoin="round"/>
+        <g font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+          <g><circle cx="72" cy="288" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="60" y="268">Greenwich</text></g>
+          <g><circle cx="118" cy="296" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="104" y="330">Stamford</text></g>
+          <g><circle cx="162" cy="284" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="150" y="262">Norwalk</text></g>
+          <g><circle cx="148" cy="168" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="120" y="146">Danbury</text></g>
+          <g><circle cx="228" cy="282" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="196" y="330">Bridgeport</text></g>
+          <g><circle cx="272" cy="276" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="256" y="254">Milford</text></g>
+          <g><circle cx="282" cy="148" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="238" y="126">Waterbury</text></g>
+          <g><circle cx="330" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="298" y="330">New Haven</text></g>
+          <g><circle cx="352" cy="112" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="316" y="90">New Britain</text></g>
+          <g><circle cx="404" cy="98" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="382" y="74">Hartford</text></g>
+          <g><circle cx="540" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="492" y="252">New London</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="towns">
+      <span class="town">Greenwich</span><span class="town">Stamford</span><span class="town">Norwalk</span><span class="town">Danbury</span><span class="town">Bridgeport</span><span class="town">Milford</span><span class="town">Waterbury</span><span class="town">New Haven</span><span class="town">New Britain</span><span class="town">Hartford</span><span class="town">New London</span>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST FORM -->
+<section class="request" id="request">
+  <div class="wrap">
+    <p class="kicker" data-i18n="form_kicker">Get started</p>
+    <h2 data-i18n="form_h2">Be part of the beginning</h2>
+    <p class="sub" data-i18n="form_sub">Homeowners: tell us the job you are already thinking about. Pros: tell us your trade. Either way, you are on the list for launch day.</p>
+    <form class="form-card" id="reqForm" novalidate>
+      <div class="frow">
+        <div class="field"><label for="fName" data-i18n="fl_name">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="fPhone" data-i18n="fl_phone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label for="fAud" data-i18n="fl_aud">I am a</label>
+          <select id="fAud" name="audience">
+            <option value="homeowner" data-i18n="fo_home">Homeowner</option>
+            <option value="pro" data-i18n="fo_pro">Professional</option>
+          </select></div>
+        <div class="field"><label for="fSvc" data-i18n="fl_svc">Service or trade</label>
+          <select id="fSvc" name="service">
+            <option data-i18n="s1t">Cleaning</option><option data-i18n="s2t">Painting</option><option data-i18n="s3t">Carpentry</option><option data-i18n="s4t">Landscaping &amp; Lawn Care</option><option data-i18n="s5t">Snow Removal</option><option data-i18n="s6t">Power Washing</option><option data-i18n="s7t">Handyman &amp; Maintenance</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="fTown" data-i18n="fl_town">Your town</label><input id="fTown" name="town" type="text" placeholder="Hartford, New Haven, Milford..."></div>
+      <div class="field"><label for="fMsg" data-i18n="fl_msg">What does your home need? (pros: tell us about your business)</label><textarea id="fMsg" name="message"></textarea></div>
+      <button class="btn btn-gold" type="submit" data-i18n="form_btn">Count me in for launch</button>
+      <p class="form-note" data-i18n="form_note">Preview form: submissions are not sent anywhere yet. HomeNexa CT launches January 2027.</p>
+      <div class="confirm" id="confirmBox" role="status"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="logo" href="#top" aria-label="HomeNexa CT home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffc42e"/><path d="M14 34 L32 17 L50 34" stroke="#062a66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 33 V47 H43 V33" stroke="#062a66" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Home<span class="nexa">Nexa</span><span class="ct">CT</span></span>
+        </a>
+        <p data-i18n="foot_tag">Connecting people, building communities. Local homes. Local professionals. Stronger communities.</p>
+      </div>
+      <div>
+        <p><strong style="color:#fff" data-i18n="foot_follow">Follow the launch</strong><br>
+        <a href="https://www.instagram.com/homenexact" target="_blank" rel="noopener">Instagram · @homenexact</a></p>
+      </div>
+    </div>
+    <div class="policies">
+      <span data-i18n="policies">Terms · Billing · Privacy. Policies last updated December 2026. HomeNexa CT connects homeowners with independent local professionals; it does not guarantee results, availability or response times.</span><br>
+      © 2026 HomeNexa CT · <span data-i18n="foot_rights">Concept preview. Launching January 2027.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <a class="btn btn-blue" href="#request" data-aud="homeowner" data-i18n="cta_book">Book a pro</a>
+  <a class="btn btn-gold" href="#request" data-aud="pro" data-i18n="cta_join">Join as a pro</a>
+</div>
+
+<script>
+(function(){
+  // ticker: duplicate track for a seamless loop
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  // audience shortcuts set the form select
+  document.querySelectorAll('[data-aud]').forEach(function(el){
+    el.addEventListener('click', function(){
+      document.getElementById('fAud').value = el.getAttribute('data-aud');
+    });
+  });
+
+  // demo form
+  var form = document.getElementById('reqForm');
+  var box = document.getElementById('confirmBox');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    if(!name || !phone){
+      box.className = 'confirm show';
+      box.style.background = '#fdf3e3'; box.style.borderColor = '#d9930d'; box.style.color = '#6b4e00';
+      box.textContent = STR[LANG].need;
+      return;
+    }
+    box.className = 'confirm show';
+    box.style.background = ''; box.style.borderColor = ''; box.style.color = '';
+    box.textContent = STR[LANG].thanks.replace('{name}', name.split(' ')[0]);
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  var STR = {
+    en: { thanks: "Thank you, {name}. You are on the list. We will reach out before launch day in January 2027.",
+          need: "Please add your name and phone so we can reach you at launch." },
+    es: { thanks: "Gracias, {name}. Ya estás en la lista. Te contactaremos antes del lanzamiento en enero de 2027.",
+          need: "Por favor agrega tu nombre y tu teléfono para poder contactarte en el lanzamiento." }
+  };
+  var LANG = 'en';
+
+  var I18N = {
+    es: {
+      nav_services:"Servicios", nav_how:"Cómo funciona", nav_pros:"Para profesionales", nav_areas:"Áreas", nav_cta:"Únete al lanzamiento",
+      badge:"Lanzamiento en enero de 2027", h1a:"Cada oficio.", h1b:"Una familia.",
+      hero_lead:"El mercado de servicios para el hogar de Connecticut. Publica tu trabajo, un profesional local lo acepta y hablas con él en la aplicación. Sin intermediarios y sin tarifas altas. Solo vecinos ayudando a vecinos.",
+      cta_book:"Reservar un profesional", cta_join:"Unirme como profesional",
+      chip_trades:"oficios, una aplicación", chip_pros:"profesionales locales en la familia", chip_towns:"pueblos de Connecticut y creciendo",
+      t1:"Limpieza", t2:"Pintura", t3:"Carpintería", t4:"Jardines", t5:"Nieve", t6:"Lavado a presión", t7:"Mantenimiento", t8:"Llega en enero de 2027",
+      svc_kicker:"Lo que cubrimos", svc_h2:"Un solo lugar para cada trabajo de la casa",
+      svc_sub:"Una limpieza profunda después de una semana ocupada. Una mano de pintura fresca. La nieve retirada antes de la mañana. Lo que tu casa necesite, un profesional local está listo.",
+      s1t:"Limpieza", s1p:"Limpieza regular y profunda del hogar, y limpiezas de entrada y salida.",
+      s2t:"Pintura", s2p:"Pintura interior y exterior, una habitación o la casa completa.",
+      s3t:"Carpintería", s3p:"Reparaciones, terrazas, molduras y trabajos en madera, hechos por carpinteros locales.",
+      s4t:"Jardines y Césped", s4p:"Limpieza de patios, cuidado del césped y jardinería de temporada.",
+      s5t:"Retiro de Nieve", s5p:"Entradas y aceras despejadas antes de que empiece tu mañana.",
+      s6t:"Lavado a Presión", s6p:"Revestimientos, entradas, terrazas y patios lavados hasta quedar limpios.",
+      s7t:"Mantenimiento y Reparaciones", s7p:"Reparaciones y mantenimiento de la propiedad, esa lista que nunca termina.",
+      how_kicker:"Cómo funciona", how_h2:"Buscar ayuda no debería ser uno de los problemas",
+      how_sub:"Cada casa tiene sus problemas. Una gotera que no para, pintura que se despega de la pared, hojas hoy y nieve mañana. Así funcionará HomeNexa CT en el lanzamiento.",
+      st1t:"Publica tu trabajo en minutos", st1p:"Cuéntanos qué necesita tu casa y en qué parte de Connecticut estás.",
+      st2t:"Un profesional local lo acepta", st2p:"Un profesional de confianza en tu área toma el trabajo. Te conectas directo, sin intermediarios.",
+      st3t:"Habla en la aplicación", st3p:"Resuelven los detalles, el horario y el precio en una sola conversación.",
+      pros_kicker:"Para profesionales", pros_h2:"Profesionales de Connecticut: sean los primeros en la fila",
+      pros_sub:"HomeNexa CT aún no está activo, pero la familia ya está creciendo. Cuando lancemos, los profesionales que se unieron temprano serán los primeros en recibir los trabajos.",
+      pros_l1:"Clientes reales en tu propia área", pros_l2:"Sin intermediarios y sin tarifas altas",
+      pros_l3:"Conservas a tus clientes y haces crecer tu negocio, aquí mismo en casa",
+      pros_l4:"Cada oficio tiene su lugar: limpieza, construcción, plomería, electricidad, pintura, carpintería, jardines, nieve, lavado a presión y mantenimiento",
+      pc_t:"Únete a la familia antes del lanzamiento", pc_p:"Cuéntanos tu oficio y tu pueblo. Te avisaremos en el momento en que HomeNexa CT abra en tu área.", pc_btn:"Unirme como profesional",
+      area_kicker:"Área de servicio", area_h2:"Connecticut se está iluminando",
+      area_sub:"Un punto a la vez. Plazas verdes, campanarios y vecinos que se cuidan entre sí. Estos son los pueblos que ya están en la familia, y agregamos más cada semana.",
+      form_kicker:"Empieza ahora", form_h2:"Sé parte del comienzo",
+      form_sub:"Propietarios: cuéntanos el trabajo en el que ya estás pensando. Profesionales: cuéntanos tu oficio. En ambos casos, quedas en la lista para el día del lanzamiento.",
+      fl_name:"Tu nombre", fl_phone:"Teléfono", fl_aud:"Soy", fo_home:"Propietario", fo_pro:"Profesional",
+      fl_svc:"Servicio u oficio", fl_town:"Tu pueblo", fl_msg:"¿Qué necesita tu casa? (profesionales: cuéntanos de tu negocio)",
+      form_btn:"Quiero estar en el lanzamiento", form_note:"Formulario de vista previa: los envíos aún no llegan a ningún lado. HomeNexa CT se lanza en enero de 2027.",
+      foot_tag:"Conectando personas, construyendo comunidades. Casas locales. Profesionales locales. Comunidades más fuertes.",
+      foot_follow:"Sigue el lanzamiento",
+      policies:"Términos · Facturación · Privacidad. Políticas actualizadas por última vez en diciembre de 2026. HomeNexa CT conecta a propietarios con profesionales locales independientes; no garantiza resultados, disponibilidad ni tiempos de respuesta.",
+      foot_rights:"Vista previa de concepto. Lanzamiento en enero de 2027."
+    }
+  };
+  var EN = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ EN[el.getAttribute('data-i18n')] = el.innerHTML; });
+  // placeholders are not translated in this halfway build except town hint stays as-is
+  var toggle = document.getElementById('langToggle');
+  toggle.addEventListener('click', function(){
+    var toEs = LANG === 'en';
+    LANG = toEs ? 'es' : 'en';
+    document.documentElement.lang = LANG;
+    var dict = toEs ? I18N.es : EN;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    // ticker was duplicated before translation: re-sync the second half
+    var spans = track.querySelectorAll('span');
+    var half = spans.length / 2;
+    for(var i = 0; i < half; i++){ spans[i+half].innerHTML = spans[i].innerHTML; }
+    toggle.textContent = toEs ? 'EN' : 'ES';
+  });
+})();
+</script>
+</body>
+</html>
