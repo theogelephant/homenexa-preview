@@ -13,117 +13,198 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"HomeNexa CT","description":"Connecticut's home services marketplace. Cleaning, painting, carpentry, landscaping and lawn care, snow removal, power washing, handyman and maintenance.","areaServed":"Connecticut","sameAs":["https://www.instagram.com/homenexact"]}
 </script>
+<script>
+  /* Reveal gating (Desde Mi Casa pattern): the hidden pre-reveal state only
+     exists when JS + IntersectionObserver are live and motion is welcome.
+     If scripts fail, every section is simply visible. */
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('reveal-ready');
+  }
+</script>
 <style>
 :root{
-  --blue:#0a3d91; --blue-deep:#062a66; --blue-ink:#0b1f3f;
-  --gold:#ffc42e; --gold-soft:#ffd964;
-  --paper:#f4f7fc; --card:#ffffff; --ink:#13233d; --soft:#5a6b85;
-  --line:#dbe4f2; --radius:18px;
-  --shadow:0 14px 34px rgba(6,42,102,.14);
+  --blue:#0a3d91; --blue-deep:#062a66; --blue-ink:#0b1f3f; --navy:#041c42;
+  --blue-mid:#2f6fd0;
+  --gold:#ffc42e; --gold-soft:#ffd964; --gold-deep:#f0a500;
+  --gold-grad:linear-gradient(135deg,#ffd964 0%,#ffc42e 45%,#f0a500 100%);
+  --paper:#e9eff9; --card:#ffffff; --ink:#13233d; --soft:#5a6b85;
+  --line:#d3e0f3; --radius:18px;
+  --shadow:0 18px 38px -14px rgba(6,42,102,.25);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
+::selection{background:var(--gold);color:var(--blue-ink)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [id]{scroll-margin-top:96px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
 /* sample banner */
-.sample-banner{background:var(--blue-ink);color:#cfe0f7;text-align:center;font-size:.82rem;letter-spacing:.02em;padding:9px 16px}
+.sample-banner{background:linear-gradient(90deg,var(--navy),var(--blue-deep) 50%,var(--navy));color:#cfe0f7;text-align:center;font-size:.82rem;letter-spacing:.02em;padding:9px 16px}
 .sample-banner b{color:var(--gold);font-weight:700}
 
 /* header */
-header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 8px 28px -12px rgba(6,42,102,.18)}
 .header-in{display:flex;align-items:center;gap:18px;padding:12px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.28rem;letter-spacing:-.01em;color:var(--blue-ink)}
-.logo .mark{width:40px;height:40px;flex:none}
+.logo .mark{width:40px;height:40px;flex:none;filter:drop-shadow(0 4px 8px rgba(6,42,102,.3))}
 .logo .nexa{color:var(--blue)}
-.logo .ct{background:var(--gold);color:var(--blue-ink);border-radius:7px;padding:1px 7px;font-size:.82rem;margin-left:5px;vertical-align:2px}
+.logo .ct{background:var(--gold-grad);color:var(--blue-ink);border-radius:7px;padding:1px 7px;font-size:.82rem;margin-left:5px;vertical-align:2px;box-shadow:0 3px 8px rgba(240,165,0,.4)}
 nav.main{margin-left:auto;display:flex;gap:22px;align-items:center}
 nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink)}
 nav.main a:hover{color:var(--blue)}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;font-size:1rem;border:2px solid transparent;cursor:pointer;text-align:center;transition:transform .15s ease, box-shadow .15s ease}
+.btn{display:inline-block;position:relative;overflow:hidden;isolation:isolate;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;font-size:1rem;border:2px solid transparent;cursor:pointer;text-align:center;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-190%) skewX(-18deg);transition:transform .6s ease;pointer-events:none}
 .btn:hover{transform:translateY(-2px)}
-.btn-gold{background:var(--gold);color:var(--blue-ink);box-shadow:0 10px 22px rgba(255,196,46,.35)}
-.btn-outline{border-color:#fff;color:#fff;background:transparent}
-.btn-blue{background:var(--blue);color:#fff}
+.btn:hover::after{transform:translateX(300%) skewX(-18deg)}
+.btn-gold{background:var(--gold-grad);color:var(--blue-ink);box-shadow:0 12px 26px -8px rgba(240,165,0,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-gold:hover{box-shadow:0 16px 32px -8px rgba(240,165,0,.65), inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-outline{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(4px)}
+.btn-outline:hover{background:rgba(255,255,255,.14)}
+.btn-blue{background:linear-gradient(135deg,var(--blue-mid),var(--blue) 55%,var(--blue-deep));color:#fff;box-shadow:0 12px 26px -10px rgba(10,61,145,.6), inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-small{padding:9px 18px;font-size:.92rem}
-.lang-toggle{margin-left:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--blue-ink)}
+.lang-toggle{margin-left:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--blue-ink);transition:border-color .18s ease}
 .lang-toggle:hover{border-color:var(--blue)}
 
 /* hero */
-.hero{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 78%);color:#fff;position:relative;overflow:hidden}
-.hero .topo{position:absolute;inset:0;opacity:.16;pointer-events:none}
-.hero-in{position:relative;padding:64px 0 72px;max-width:760px}
-.badge{display:inline-block;background:var(--gold);color:var(--blue-ink);font-weight:800;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 15px;margin-bottom:20px}
-.hero h1{font-size:clamp(2.4rem,6.2vw,4rem);line-height:1.04;letter-spacing:-.02em;font-weight:850}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(16px);animation:rise .6s ease forwards}
-.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}
-.hero h1 .gold{color:var(--gold)}
-@keyframes rise{to{opacity:1;transform:none}}
+.hero{background:
+  radial-gradient(900px 520px at 88% -10%, rgba(255,196,46,.30), rgba(255,196,46,0) 60%),
+  radial-gradient(760px 520px at -12% 112%, rgba(47,111,208,.38), rgba(47,111,208,0) 62%),
+  linear-gradient(155deg,#0d4aa8 0%,var(--blue) 38%,var(--blue-deep) 78%,var(--navy) 100%);
+  color:#fff;position:relative;overflow:hidden}
+.hero .topo{position:absolute;inset:0;opacity:.15;pointer-events:none}
+.blob{position:absolute;width:580px;height:580px;right:-110px;top:-90px;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%, rgba(255,222,120,.9), rgba(255,164,0,.5) 46%, rgba(24,96,205,.34) 74%, rgba(24,96,205,0) 79%);
+  filter:blur(26px);opacity:.8;
+  border-radius:42% 58% 63% 37%/45% 42% 58% 55%;
+  animation:morph 15s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:58% 42% 37% 63%/55% 58% 42% 45%;transform:rotate(22deg) scale(1.09)}}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.particle{position:absolute;bottom:-14px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,226,130,.95),rgba(255,196,46,.35) 68%,rgba(255,196,46,0));
+  animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}82%{opacity:.45}100%{transform:translate3d(26px,-64vh,0);opacity:0}}
+.hero-in{position:relative;z-index:1;padding:64px 0 74px;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.badge{display:inline-block;background:var(--gold-grad);color:var(--blue-ink);font-weight:800;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 15px;margin-bottom:20px;box-shadow:0 8px 20px -6px rgba(240,165,0,.6), inset 0 1px 0 rgba(255,255,255,.6)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.1rem);line-height:1.03;letter-spacing:-.02em;font-weight:850;text-shadow:0 4px 30px rgba(4,28,66,.45)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(30px) scale(1.07);animation:slam .7s cubic-bezier(.16,.9,.24,1) forwards}
+.hero h1 .w:nth-child(2){animation-delay:.15s}
+.hero h1 .gold{color:var(--gold);text-shadow:0 4px 26px rgba(240,165,0,.35)}
+@keyframes slam{55%{opacity:1}to{opacity:1;transform:none}}
 .hero p.lead{margin-top:18px;font-size:1.14rem;color:#d7e5fa;max-width:600px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.chip{border:1px solid rgba(255,255,255,.35);color:#eaf2fd;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600}
-.chip b{color:var(--gold)}
+.chip{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);backdrop-filter:blur(5px);color:#eaf2fd;border-radius:999px;padding:8px 15px;font-size:.88rem;font-weight:600;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.chip b{color:var(--gold);font-size:1.02rem}
+
+/* hero app card (glass) */
+.app-card{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.30);border-radius:24px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 34px 64px -22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);animation:floaty 6.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.app-card .ac-top{display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.app-card .ac-top i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4)}
+.app-card .ac-top i:first-child{background:var(--gold)}
+.app-card .ac-top span{margin-left:auto;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bcd4f8}
+.app-card h3{font-size:1.22rem;letter-spacing:-.01em;margin-bottom:14px}
+.job-row{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:13px 15px}
+.job-row .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -4px rgba(240,165,0,.6)}
+.job-row .ic svg{width:23px;height:23px}
+.job-row b{display:block;font-size:.98rem;line-height:1.25}
+.job-row small{color:#bcd4f8;font-size:.82rem}
+.pill{margin-left:auto;flex:none;background:var(--gold-grad);color:var(--blue-ink);font-weight:800;font-size:.74rem;border-radius:999px;padding:5px 11px;box-shadow:0 5px 12px -4px rgba(240,165,0,.6)}
+.chat-row{display:flex;align-items:center;gap:11px;margin-top:14px;color:#d7e5fa;font-size:.94rem;font-weight:600}
+.chat-row .ic{width:34px;height:34px;flex:none;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.chat-row .ic svg{width:19px;height:19px}
+.app-card .ac-badge{margin-top:18px;display:inline-block;border:1px dashed rgba(255,212,84,.7);color:var(--gold-soft);border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 
 /* ticker */
-.ticker{background:var(--blue-ink);color:#fff;overflow:hidden;padding:11px 0;border-top:3px solid var(--gold)}
+.ticker{background:var(--gold-grad);color:var(--blue-ink);overflow:hidden;padding:11px 0;box-shadow:inset 0 -2px 0 rgba(6,42,102,.18), 0 10px 24px -14px rgba(240,165,0,.7);position:relative;z-index:2}
 .ticker-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
-.ticker span{font-weight:700;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase;padding:0 18px;white-space:nowrap}
-.ticker span i{color:var(--gold);font-style:normal;padding-right:18px}
+.ticker span{font-weight:800;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase;padding:0 18px;white-space:nowrap}
+.ticker span i{color:var(--blue);font-style:normal;padding-right:18px}
+.ticker em{font-style:normal}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding:64px 0}
-.kicker{color:var(--blue);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.8rem}
+section{padding:64px 0;position:relative}
+.kicker{color:var(--blue);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.kicker::before{content:"";display:inline-block;width:26px;height:3px;border-radius:2px;background:var(--gold-grad);margin-right:10px;vertical-align:3px;box-shadow:0 2px 6px rgba(240,165,0,.5)}
 h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.015em;line-height:1.12;margin:8px 0 10px;color:var(--blue-ink)}
 .sub{color:var(--soft);max-width:640px}
+.band-a{background:linear-gradient(180deg,#f4f8fe 0%,#e1ebfb 100%)}
+.band-a::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 300px at 92% -4%, rgba(255,196,46,.20), rgba(255,196,46,0) 62%)}
+.band-b{background:linear-gradient(180deg,#e9f1fc 0%,#d9e7fa 100%)}
+.band-b::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 320px at 4% 0%, rgba(47,111,208,.16), rgba(47,111,208,0) 62%)}
+.on-dark h2{color:#fff}
+.on-dark .kicker{color:var(--gold)}
+.on-dark .sub{color:#b9cdec}
 
 /* services */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:0 6px 18px rgba(6,42,102,.06)}
-.svc .ic{width:52px;height:52px;border-radius:14px;background:#e8f0fd;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.svc .ic svg{width:28px;height:28px}
+.svc{background:linear-gradient(170deg,#ffffff,#f2f7ff);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:0 10px 24px -12px rgba(6,42,102,.18);position:relative;overflow:hidden;transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform .38s ease}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#dbe9ff,#eef4ff);border:1px solid #c6dbfa;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:inset 0 1px 0 #fff, 0 6px 14px -8px rgba(10,61,145,.4);transition:background .3s ease}
+.svc .ic svg{width:28px;height:28px;transition:stroke .3s ease}
 .svc h3{font-size:1.08rem;color:var(--blue-ink);margin-bottom:5px}
 .svc p{color:var(--soft);font-size:.94rem}
+.grid .svc.reveal.in:hover{transform:translateY(-6px);box-shadow:0 24px 42px -16px rgba(6,42,102,.32);border-color:#aecbf7}
+.grid .svc.reveal.in:hover::before{transform:scaleX(1)}
+.grid .svc.reveal.in:hover .ic{background:var(--gold-grad);border-color:#e8b93b}
+.grid .svc.reveal.in:hover .ic svg{stroke:#062a66}
 
 /* how it works */
-.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how{background:
+  radial-gradient(820px 420px at 92% -6%, rgba(255,196,46,.15), rgba(255,196,46,0) 55%),
+  linear-gradient(165deg,#0a2f63 0%,var(--blue-deep) 52%,var(--navy) 100%);
+  overflow:hidden}
+.how .topo{position:absolute;inset:0;opacity:.10;pointer-events:none}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transform:perspective(700px) rotateX(2deg);box-shadow:var(--shadow)}
-.step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:14px}
-.step:nth-child(2) .num{background:var(--gold);color:var(--blue-ink)}
-.step h3{color:var(--blue-ink);margin-bottom:5px}
-.step p{color:var(--soft);font-size:.95rem}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:26px 24px;backdrop-filter:blur(6px);box-shadow:0 20px 38px -16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);transition:transform .3s ease, border-color .3s ease}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--gold-grad);color:var(--blue-ink);font-weight:800;font-size:1.1rem;margin-bottom:14px;box-shadow:0 8px 18px -4px rgba(240,165,0,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+.step h3{color:#fff;margin-bottom:5px}
+.step p{color:#c3d5f2;font-size:.95rem}
+.steps .step.reveal.in:hover{transform:translateY(-5px);border-color:rgba(255,196,46,.55)}
 
 /* pros strip */
-.pros{background:linear-gradient(150deg,var(--gold) 0%,var(--gold-soft) 100%);color:var(--blue-ink)}
+.pros{background:linear-gradient(140deg,var(--gold-soft) 0%,var(--gold) 42%,#f5a623 100%);color:var(--blue-ink);overflow:hidden}
+.pros::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 340px at 100% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%)}
 .pros h2{color:var(--blue-ink)}
 .pros .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
 .pros ul{list-style:none;margin-top:16px}
-.pros li{font-weight:600;padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed rgba(11,31,63,.25)}
+.pros li{font-weight:600;padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed rgba(11,31,63,.28)}
 .pros li:last-child{border-bottom:none}
 .pros li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:9px;border-left:4px solid var(--blue);border-bottom:4px solid var(--blue);transform:rotate(-45deg)}
-.pros-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
-.pros-card h3{color:var(--blue-ink);margin-bottom:6px}
-.pros-card p{color:var(--soft);font-size:.95rem;margin-bottom:16px}
+.pros-card{background:linear-gradient(160deg,#0d4aa8,var(--blue-deep) 68%,var(--navy));color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);box-shadow:0 28px 50px -18px rgba(4,28,66,.6), inset 0 1px 0 rgba(255,255,255,.25);padding:26px}
+.pros-card h3{color:#fff;margin-bottom:6px}
+.pros-card p{color:#cfe0f7;font-size:.95rem;margin-bottom:16px}
 
 /* area / map */
-.mapbox{margin-top:34px;background:var(--blue-ink);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.mapbox{margin-top:34px;background:
+  radial-gradient(720px 320px at 18% -10%, rgba(47,111,208,.4), rgba(47,111,208,0) 60%),
+  linear-gradient(160deg,#0a2c5f,var(--navy));
+  border:1px solid rgba(255,196,46,.38);border-radius:22px;padding:26px;box-shadow:0 30px 56px -20px rgba(4,28,66,.55)}
 .mapbox svg{width:100%;height:auto}
+.mapbox .dot{filter:drop-shadow(0 0 5px rgba(255,196,46,.9))}
+.mapbox .halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 2.8s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.15);opacity:.95}}
 .towns{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.town{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;color:var(--blue-ink)}
-.town::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;border:1.5px solid var(--blue)}
+.town{background:linear-gradient(170deg,#ffffff,#eef4ff);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;color:var(--blue-ink);box-shadow:0 6px 14px -8px rgba(6,42,102,.3);transition:transform .2s ease, border-color .2s ease}
+.town:hover{transform:translateY(-2px);border-color:var(--gold)}
+.town::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;border:1.5px solid var(--blue);box-shadow:0 0 6px rgba(255,196,46,.8)}
 
 /* form */
-.request{background:#fff;border-top:1px solid var(--line)}
-.form-card{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 6px 18px rgba(6,42,102,.06);max-width:720px}
+.request{background:
+  radial-gradient(780px 400px at 10% -6%, rgba(255,196,46,.17), rgba(255,196,46,0) 55%),
+  linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 58%,var(--navy) 100%);
+  overflow:hidden}
+.request .topo{position:absolute;inset:0;opacity:.10;pointer-events:none}
+.form-card{margin-top:30px;background:linear-gradient(175deg,#ffffff,#f4f8ff);border:1px solid rgba(255,255,255,.5);border-radius:22px;padding:30px;box-shadow:0 34px 64px -22px rgba(0,0,0,.55);max-width:720px;position:relative}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--blue-ink)}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink);transition:border-color .18s ease, box-shadow .18s ease}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,196,46,.25);outline:none}
 .field textarea{resize:vertical;min-height:92px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form-note{font-size:.85rem;color:var(--soft);margin-top:12px}
@@ -131,7 +212,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.015em;line-height:1.12;
 .confirm.show{display:block}
 
 /* footer */
-footer{background:var(--blue-ink);color:#c6d7f2;padding:46px 0 110px}
+footer{background:linear-gradient(180deg,var(--blue-deep),var(--navy));border-top:3px solid var(--gold);color:#c6d7f2;padding:46px 0 110px}
 .foot-in{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between}
 footer .logo{color:#fff}
 footer .logo .nexa{color:var(--gold-soft)}
@@ -140,9 +221,23 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
 .policies a{color:#c6d7f2}
 
 /* sticky mobile bar */
-.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(6,42,102,.12)}
+.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(4,28,66,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(255,196,46,.45);box-shadow:0 -8px 24px rgba(4,28,66,.35)}
 .mobilebar a{flex:1;font-size:.9rem;padding:11px 6px;line-height:1.2}
 
+/* scroll reveal: hidden state only under html.reveal-ready (JS + IO confirmed) */
+html.reveal-ready .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.9,.24,1),box-shadow .3s ease,border-color .3s ease}
+html.reveal-ready .reveal.in{opacity:1;transform:none}
+html.reveal-ready .grid .reveal:nth-child(2),html.reveal-ready .steps .reveal:nth-child(2){transition-delay:.07s}
+html.reveal-ready .grid .reveal:nth-child(3),html.reveal-ready .steps .reveal:nth-child(3){transition-delay:.14s}
+html.reveal-ready .grid .reveal:nth-child(4){transition-delay:.21s}
+html.reveal-ready .grid .reveal:nth-child(5){transition-delay:.28s}
+html.reveal-ready .grid .reveal:nth-child(6){transition-delay:.35s}
+html.reveal-ready .grid .reveal:nth-child(7){transition-delay:.42s}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:36px}
+  .blob{right:-200px;top:-140px}
+}
 @media (max-width:760px){
   nav.main a:not(.btn){display:none}
   nav.main{gap:10px}
@@ -157,12 +252,17 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
   footer{padding-bottom:120px}
   section{padding:50px 0}
   .hero-in{padding:48px 0 56px}
+  .pill{font-size:.68rem;padding:4px 9px}
 }
 @media (prefers-reduced-motion: reduce){
   .ticker-track{animation:none}
   .hero h1 .w{animation:none;opacity:1;transform:none}
+  .blob{animation:none}
+  .app-card{animation:none}
+  .mapbox .halo{animation:none;opacity:.6}
   html{scroll-behavior:auto}
   .btn:hover{transform:none}
+  .btn::after{display:none}
 }
 </style>
 </head>
@@ -192,18 +292,36 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
 <!-- HERO -->
 <div class="hero">
   <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.4"><path d="M-40 470 C200 400 340 520 560 450 S 980 380 1260 460"/><path d="M-40 420 C200 350 360 470 580 400 S 1000 330 1260 410"/><path d="M-40 370 C220 300 380 420 600 350 S 1020 280 1260 360"/><path d="M-40 320 C240 250 400 370 620 300 S 1040 230 1260 310"/><path d="M-40 270 C260 200 420 320 640 250 S 1060 180 1260 260"/></g></svg>
+  <div class="blob" aria-hidden="true"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <span class="badge" data-i18n="badge">Launching January 2027</span>
-    <h1><span class="w" data-i18n="h1a">Every trade.</span> <span class="w gold" data-i18n="h1b">One family.</span></h1>
-    <p class="lead" data-i18n="hero_lead">Connecticut's home services marketplace. Post your job, a local pro accepts, and you chat right in the app. No middleman, no high fees. Just neighbors helping neighbors.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-gold" href="#request" data-aud="homeowner" data-i18n="cta_book">Book a pro</a>
-      <a class="btn btn-outline" href="#request" data-aud="pro" data-i18n="cta_join">Join as a pro</a>
+    <div>
+      <span class="badge" data-i18n="badge">Launching January 2027</span>
+      <h1><span class="w" data-i18n="h1a">Every trade.</span> <span class="w gold" data-i18n="h1b">One family.</span></h1>
+      <p class="lead" data-i18n="hero_lead">Connecticut's home services marketplace. Post your job, a local pro accepts, and you chat right in the app. No middleman, no high fees. Just neighbors helping neighbors.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#request" data-aud="homeowner" data-i18n="cta_book">Book a pro</a>
+        <a class="btn btn-outline" href="#request" data-aud="pro" data-i18n="cta_join">Join as a pro</a>
+      </div>
+      <div class="hero-chips" id="heroChips">
+        <span class="chip"><b><span class="count" data-count="7">7</span></b> <span data-i18n="chip_trades">trades, one app</span></span>
+        <span class="chip"><b><span class="count" data-count="100">100</span>+</b> <span data-i18n="chip_pros">local pros in the family</span></span>
+        <span class="chip"><b><span class="count" data-count="11">11</span></b> <span data-i18n="chip_towns">Connecticut towns and growing</span></span>
+      </div>
     </div>
-    <div class="hero-chips">
-      <span class="chip"><b>7</b> <span data-i18n="chip_trades">trades, one app</span></span>
-      <span class="chip"><b>100+</b> <span data-i18n="chip_pros">local pros in the family</span></span>
-      <span class="chip"><b>11</b> <span data-i18n="chip_towns">Connecticut towns and growing</span></span>
+    <div class="app-card" aria-hidden="true">
+      <div class="ac-top"><i></i><i></i><i></i><span data-i18n="hv_new">New job post</span></div>
+      <h3 data-i18n="st1t">Post your job in minutes</h3>
+      <div class="job-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#062a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/></svg></span>
+        <span><b data-i18n="s5t">Snow Removal</b><small>Milford, CT</small></span>
+        <span class="pill" data-i18n="hv_accepted">Pro accepted</span>
+      </div>
+      <div class="chat-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd964" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+        <span data-i18n="st3t">Chat right in the app</span>
+      </div>
+      <span class="ac-badge" data-i18n="badge">Launching January 2027</span>
     </div>
   </div>
 </div>
@@ -214,33 +332,38 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
 </div></div>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" class="band-a">
   <div class="wrap">
-    <p class="kicker" data-i18n="svc_kicker">What we cover</p>
-    <h2 data-i18n="svc_h2">One place for every job around the house</h2>
-    <p class="sub" data-i18n="svc_sub">A deep clean after a busy week. A fresh coat of paint. Snow cleared before the morning. Whatever your home needs, a local pro is ready.</p>
+    <div class="reveal">
+      <p class="kicker" data-i18n="svc_kicker">What we cover</p>
+      <h2 data-i18n="svc_h2">One place for every job around the house</h2>
+      <p class="sub" data-i18n="svc_sub">A deep clean after a busy week. A fresh coat of paint. Snow cleared before the morning. Whatever your home needs, a local pro is ready.</p>
+    </div>
     <div class="grid">
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.5 4.2L15.5 9l-4 1.8L10 15l-1.5-4.2L4.5 9l4-1.8L10 3z"/><path d="M18.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"/><path d="M18 3.5l.6 1.6 1.6.6-1.6.6L18 8l-.6-1.7-1.6-.6 1.6-.6L18 3.5z"/></svg></div><h3 data-i18n="s1t">Cleaning</h3><p data-i18n="s1p">Regular and deep home cleaning, move-in and move-out cleans.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="6" rx="1.5"/><path d="M17 7h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8v3"/><rect x="10" y="15" width="4" height="6" rx="1"/></svg></div><h3 data-i18n="s2t">Painting</h3><p data-i18n="s2p">Interior and exterior painting, one room or the whole house.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9.5 9.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M12 6l6 6"/><path d="M4 20h4"/></svg></div><h3 data-i18n="s3t">Carpentry</h3><p data-i18n="s3p">Repairs, decks, trim and woodwork, done by local carpenters.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 7 8 7z"/></svg></div><h3 data-i18n="s4t">Landscaping &amp; Lawn Care</h3><p data-i18n="s4p">Yard cleanups, lawn care and seasonal landscaping.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/></svg></div><h3 data-i18n="s5t">Snow Removal</h3><p data-i18n="s5p">Driveways and walkways cleared before your morning starts.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 5-4 5-8l9-6-2 8c-4 1-6 3-7 6"/><path d="M18 6l2-2M14 10l2 2"/></svg></div><h3 data-i18n="s6t">Power Washing</h3><p data-i18n="s6p">Siding, driveways, decks and patios washed back to clean.</p></div>
-      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3 data-i18n="s7t">Handyman &amp; Maintenance</h3><p data-i18n="s7p">Repairs and property maintenance, the list that never ends.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.5 4.2L15.5 9l-4 1.8L10 15l-1.5-4.2L4.5 9l4-1.8L10 3z"/><path d="M18.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"/><path d="M18 3.5l.6 1.6 1.6.6-1.6.6L18 8l-.6-1.7-1.6-.6 1.6-.6L18 3.5z"/></svg></div><h3 data-i18n="s1t">Cleaning</h3><p data-i18n="s1p">Regular and deep home cleaning, move-in and move-out cleans.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="6" rx="1.5"/><path d="M17 7h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8v3"/><rect x="10" y="15" width="4" height="6" rx="1"/></svg></div><h3 data-i18n="s2t">Painting</h3><p data-i18n="s2p">Interior and exterior painting, one room or the whole house.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9.5 9.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M12 6l6 6"/><path d="M4 20h4"/></svg></div><h3 data-i18n="s3t">Carpentry</h3><p data-i18n="s3p">Repairs, decks, trim and woodwork, done by local carpenters.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 7 8 7z"/></svg></div><h3 data-i18n="s4t">Landscaping &amp; Lawn Care</h3><p data-i18n="s4p">Yard cleanups, lawn care and seasonal landscaping.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/></svg></div><h3 data-i18n="s5t">Snow Removal</h3><p data-i18n="s5p">Driveways and walkways cleared before your morning starts.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 5-4 5-8l9-6-2 8c-4 1-6 3-7 6"/><path d="M18 6l2-2M14 10l2 2"/></svg></div><h3 data-i18n="s6t">Power Washing</h3><p data-i18n="s6p">Siding, driveways, decks and patios washed back to clean.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0a3d91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3 data-i18n="s7t">Handyman &amp; Maintenance</h3><p data-i18n="s7p">Repairs and property maintenance, the list that never ends.</p></div>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="how" id="how">
+<section class="how on-dark" id="how">
+  <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.4"><path d="M-40 470 C200 400 340 520 560 450 S 980 380 1260 460"/><path d="M-40 420 C200 350 360 470 580 400 S 1000 330 1260 410"/><path d="M-40 370 C220 300 380 420 600 350 S 1020 280 1260 360"/><path d="M-40 320 C240 250 400 370 620 300 S 1040 230 1260 310"/><path d="M-40 270 C260 200 420 320 640 250 S 1060 180 1260 260"/></g></svg>
   <div class="wrap">
-    <p class="kicker" data-i18n="how_kicker">How it works</p>
-    <h2 data-i18n="how_h2">Finding help should not be one of the problems</h2>
-    <p class="sub" data-i18n="how_sub">Every home has its problems. A leak that won't stop, paint peeling off the wall, leaves today and snow tomorrow. Here is how HomeNexa CT will work at launch.</p>
+    <div class="reveal">
+      <p class="kicker" data-i18n="how_kicker">How it works</p>
+      <h2 data-i18n="how_h2">Finding help should not be one of the problems</h2>
+      <p class="sub" data-i18n="how_sub">Every home has its problems. A leak that won't stop, paint peeling off the wall, leaves today and snow tomorrow. Here is how HomeNexa CT will work at launch.</p>
+    </div>
     <div class="steps">
-      <div class="step"><span class="num">1</span><h3 data-i18n="st1t">Post your job in minutes</h3><p data-i18n="st1p">Tell us what your home needs and where in Connecticut you are.</p></div>
-      <div class="step"><span class="num">2</span><h3 data-i18n="st2t">A local pro accepts</h3><p data-i18n="st2p">A trusted professional in your area takes the job. You connect directly, no middleman.</p></div>
-      <div class="step"><span class="num">3</span><h3 data-i18n="st3t">Chat right in the app</h3><p data-i18n="st3p">Sort out the details, the timing and the price in one conversation.</p></div>
+      <div class="step reveal"><span class="num">1</span><h3 data-i18n="st1t">Post your job in minutes</h3><p data-i18n="st1p">Tell us what your home needs and where in Connecticut you are.</p></div>
+      <div class="step reveal"><span class="num">2</span><h3 data-i18n="st2t">A local pro accepts</h3><p data-i18n="st2p">A trusted professional in your area takes the job. You connect directly, no middleman.</p></div>
+      <div class="step reveal"><span class="num">3</span><h3 data-i18n="st3t">Chat right in the app</h3><p data-i18n="st3p">Sort out the details, the timing and the price in one conversation.</p></div>
     </div>
   </div>
 </section>
@@ -248,7 +371,7 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
 <!-- FOR PROS -->
 <section class="pros" id="pros">
   <div class="wrap cols">
-    <div>
+    <div class="reveal">
       <p class="kicker" style="color:var(--blue)" data-i18n="pros_kicker">For professionals</p>
       <h2 data-i18n="pros_h2">Connecticut pros: be first in line</h2>
       <p data-i18n="pros_sub">HomeNexa CT is not live yet, but the family is already growing. When we launch, pros who joined early are first in line for the jobs.</p>
@@ -259,52 +382,65 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
         <li data-i18n="pros_l4">Every trade has a place: cleaning, construction, plumbing, electrical, painting, carpentry, landscaping, snow removal, power washing, handyman</li>
       </ul>
     </div>
-    <div class="pros-card">
+    <div class="pros-card reveal">
       <h3 data-i18n="pc_t">Join the family before launch</h3>
       <p data-i18n="pc_p">Tell us your trade and your town. We will let you know the moment HomeNexa CT opens in your area.</p>
-      <a class="btn btn-blue" href="#request" data-aud="pro" data-i18n="pc_btn">Join as a pro</a>
+      <a class="btn btn-gold" href="#request" data-aud="pro" data-i18n="pc_btn">Join as a pro</a>
     </div>
   </div>
 </section>
 
 <!-- SERVICE AREA -->
-<section id="areas">
+<section id="areas" class="band-b">
   <div class="wrap">
-    <p class="kicker" data-i18n="area_kicker">Service area</p>
-    <h2 data-i18n="area_h2">Connecticut is lighting up</h2>
-    <p class="sub" data-i18n="area_sub">One dot at a time. Town greens, church steeples and neighbors who look out for each other. These are the towns already in the family, and we are adding more every week.</p>
-    <div class="mapbox">
+    <div class="reveal">
+      <p class="kicker" data-i18n="area_kicker">Service area</p>
+      <h2 data-i18n="area_h2">Connecticut is lighting up</h2>
+      <p class="sub" data-i18n="area_sub">One dot at a time. Town greens, church steeples and neighbors who look out for each other. These are the towns already in the family, and we are adding more every week.</p>
+    </div>
+    <div class="mapbox reveal">
       <svg viewBox="0 0 800 420" role="img" aria-label="Stylized map of Connecticut with HomeNexa CT launch towns">
+        <defs>
+          <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1763cc"/><stop offset=".55" stop-color="#0a3d91"/><stop offset="1" stop-color="#062a66"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffd964"/><stop offset=".5" stop-color="#ffc42e"/><stop offset="1" stop-color="#f0a500"/>
+          </linearGradient>
+        </defs>
         <g fill="none" stroke="#3f6db3" stroke-width="1.2" opacity=".55"><path d="M30 120 C220 80 420 130 810 90"/><path d="M30 190 C240 150 440 200 810 160"/><path d="M30 260 C260 220 460 270 810 230"/></g>
-        <path d="M46 302 L58 238 L63 128 L76 62 L128 46 L758 38 L772 92 L746 148 L762 208 L724 256 L706 292 L700 318 L566 306 L520 322 L430 302 L330 310 L238 300 L140 308 Z" fill="#0d4aa8" stroke="#ffc42e" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 302 L58 238 L63 128 L76 62 L128 46 L758 38 L772 92 L746 148 L762 208 L724 256 L706 292 L700 318 L566 306 L520 322 L430 302 L330 310 L238 300 L140 308 Z" fill="url(#landGrad)" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round"/>
         <g font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#ffffff">
-          <g><circle cx="72" cy="288" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="60" y="268">Greenwich</text></g>
-          <g><circle cx="118" cy="296" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="104" y="330">Stamford</text></g>
-          <g><circle cx="162" cy="284" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="150" y="262">Norwalk</text></g>
-          <g><circle cx="148" cy="168" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="120" y="146">Danbury</text></g>
-          <g><circle cx="228" cy="282" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="196" y="330">Bridgeport</text></g>
-          <g><circle cx="272" cy="276" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="256" y="254">Milford</text></g>
-          <g><circle cx="282" cy="148" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="238" y="126">Waterbury</text></g>
-          <g><circle cx="330" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="298" y="330">New Haven</text></g>
-          <g><circle cx="352" cy="112" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="316" y="90">New Britain</text></g>
-          <g><circle cx="404" cy="98" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="382" y="74">Hartford</text></g>
-          <g><circle cx="540" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="492" y="252">New London</text></g>
+          <g><circle class="halo" cx="72" cy="288" r="14" fill="rgba(255,196,46,.35)"/><circle class="dot" cx="72" cy="288" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="60" y="268">Greenwich</text></g>
+          <g><circle class="halo" cx="118" cy="296" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:.3s"/><circle class="dot" cx="118" cy="296" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="104" y="330">Stamford</text></g>
+          <g><circle class="halo" cx="162" cy="284" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:.6s"/><circle class="dot" cx="162" cy="284" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="150" y="262">Norwalk</text></g>
+          <g><circle class="halo" cx="148" cy="168" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:.9s"/><circle class="dot" cx="148" cy="168" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="120" y="146">Danbury</text></g>
+          <g><circle class="halo" cx="228" cy="282" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:1.2s"/><circle class="dot" cx="228" cy="282" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="196" y="330">Bridgeport</text></g>
+          <g><circle class="halo" cx="272" cy="276" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:1.5s"/><circle class="dot" cx="272" cy="276" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="256" y="254">Milford</text></g>
+          <g><circle class="halo" cx="282" cy="148" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:1.8s"/><circle class="dot" cx="282" cy="148" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="238" y="126">Waterbury</text></g>
+          <g><circle class="halo" cx="330" cy="272" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:2.1s"/><circle class="dot" cx="330" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="298" y="330">New Haven</text></g>
+          <g><circle class="halo" cx="352" cy="112" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:2.4s"/><circle class="dot" cx="352" cy="112" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="316" y="90">New Britain</text></g>
+          <g><circle class="halo" cx="404" cy="98" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:2.7s"/><circle class="dot" cx="404" cy="98" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="382" y="74">Hartford</text></g>
+          <g><circle class="halo" cx="540" cy="272" r="14" fill="rgba(255,196,46,.35)" style="animation-delay:3s"/><circle class="dot" cx="540" cy="272" r="7" fill="#ffc42e" stroke="#062a66" stroke-width="2"/><text x="492" y="252">New London</text></g>
         </g>
       </svg>
     </div>
-    <div class="towns">
+    <div class="towns reveal">
       <span class="town">Greenwich</span><span class="town">Stamford</span><span class="town">Norwalk</span><span class="town">Danbury</span><span class="town">Bridgeport</span><span class="town">Milford</span><span class="town">Waterbury</span><span class="town">New Haven</span><span class="town">New Britain</span><span class="town">Hartford</span><span class="town">New London</span>
     </div>
   </div>
 </section>
 
 <!-- REQUEST FORM -->
-<section class="request" id="request">
+<section class="request on-dark" id="request">
+  <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.4"><path d="M-40 470 C200 400 340 520 560 450 S 980 380 1260 460"/><path d="M-40 420 C200 350 360 470 580 400 S 1000 330 1260 410"/><path d="M-40 370 C220 300 380 420 600 350 S 1020 280 1260 360"/><path d="M-40 320 C240 250 400 370 620 300 S 1040 230 1260 310"/><path d="M-40 270 C260 200 420 320 640 250 S 1060 180 1260 260"/></g></svg>
   <div class="wrap">
-    <p class="kicker" data-i18n="form_kicker">Get started</p>
-    <h2 data-i18n="form_h2">Be part of the beginning</h2>
-    <p class="sub" data-i18n="form_sub">Homeowners: tell us the job you are already thinking about. Pros: tell us your trade. Either way, you are on the list for launch day.</p>
-    <form class="form-card" id="reqForm" novalidate>
+    <div class="reveal">
+      <p class="kicker" data-i18n="form_kicker">Get started</p>
+      <h2 data-i18n="form_h2">Be part of the beginning</h2>
+      <p class="sub" data-i18n="form_sub">Homeowners: tell us the job you are already thinking about. Pros: tell us your trade. Either way, you are on the list for launch day.</p>
+    </div>
+    <form class="form-card reveal" id="reqForm" novalidate>
       <div class="frow">
         <div class="field"><label for="fName" data-i18n="fl_name">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="fPhone" data-i18n="fl_phone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -360,9 +496,66 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
 
 <script>
 (function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ticker: duplicate track for a seamless loop
   var track = document.getElementById('tickerTrack');
   track.innerHTML += track.innerHTML;
+
+  // hero particles: a few gold dust motes drifting up (skipped for reduced motion)
+  if(!reduceMotion){
+    var pWrap = document.getElementById('particles');
+    for(var i = 0; i < 14; i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var size = 3 + Math.random() * 5;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (2 + Math.random() * 94) + '%';
+      p.style.animationDuration = (7 + Math.random() * 6) + 's';
+      p.style.animationDelay = (Math.random() * 9) + 's';
+      pWrap.appendChild(p);
+    }
+  }
+
+  // count-up stats in the hero chips (final values are in the markup, so
+  // no-JS and reduced-motion visitors still see the real numbers)
+  var counters = document.querySelectorAll('.count');
+  if(!reduceMotion && 'IntersectionObserver' in window && counters.length){
+    var counted = false;
+    var cio = new IntersectionObserver(function(entries){
+      if(counted || !entries[0].isIntersecting) return;
+      counted = true; cio.disconnect();
+      counters.forEach(function(el){
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var t0 = null, dur = 1300;
+        function tick(ts){
+          if(!t0) t0 = ts;
+          var k = Math.min((ts - t0) / dur, 1);
+          var eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * eased);
+          if(k < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    cio.observe(document.getElementById('heroChips'));
+  }
+
+  // scroll reveal: fade + rise, staggered by CSS transition-delay.
+  // Only runs when html.reveal-ready was set in <head>; the safety timer
+  // guarantees nothing can stay hidden if the observer ever misfires.
+  if(document.documentElement.classList.contains('reveal-ready')){
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ rio.observe(el); });
+    setTimeout(function(){
+      document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
+    }, 3500);
+  }
 
   // audience shortcuts set the form select
   document.querySelectorAll('[data-aud]').forEach(function(el){
@@ -402,6 +595,7 @@ footer p{font-size:.9rem;max-width:420px;margin-top:10px}
     es: {
       nav_services:"Servicios", nav_how:"Cómo funciona", nav_pros:"Para profesionales", nav_areas:"Áreas", nav_cta:"Únete al lanzamiento",
       badge:"Lanzamiento en enero de 2027", h1a:"Cada oficio.", h1b:"Una familia.",
+      hv_new:"Nueva publicación", hv_accepted:"Profesional aceptado",
       hero_lead:"El mercado de servicios para el hogar de Connecticut. Publica tu trabajo, un profesional local lo acepta y hablas con él en la aplicación. Sin intermediarios y sin tarifas altas. Solo vecinos ayudando a vecinos.",
       cta_book:"Reservar un profesional", cta_join:"Unirme como profesional",
       chip_trades:"oficios, una aplicación", chip_pros:"profesionales locales en la familia", chip_towns:"pueblos de Connecticut y creciendo",
